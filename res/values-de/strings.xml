@@ -475,6 +475,16 @@
     <string name="qqs_classic_layout_rows_landscape_title">QQS-Zeilen (Querformat)</string>
     <string name="qqs_classic_layout_rows_landscape_summary">Zeilen in eingeklappten Schnelleinstellungen im Querformat</string>
 
+    <!-- QS tile style (Settings.System qs_tile_style; SystemUI). Card panel only. -->
+    <string name="qs_tile_style_title">QS-Kachel-Stil</string>
+    <string name="qs_tile_style_stock">Standard</string>
+    <string name="qs_tile_style_neon">Neon</string>
+    <string name="qs_tile_style_bento">Bento</string>
+    <string name="qs_tile_style_blueprint">Blaupause</string>
+    <string name="qs_tile_style_duo">Duo</string>
+    <string name="qs_tile_style_soft">Weich</string>
+    <string name="qs_tile_style_shapes">Formen</string>
+
     <!-- QS Tiles Style -->
     <string name="qs_tile_shape_title">Form der Schnelleinstellungskacheln</string>
     <string name="qs_tile_shape_dynamic">Dynamisch</string>

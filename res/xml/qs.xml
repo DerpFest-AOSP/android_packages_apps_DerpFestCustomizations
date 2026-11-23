@@ -29,6 +29,14 @@
             android:defaultValue="0" />
 
         <org.derpfest.support.preferences.SystemSettingListPreference
+            android:key="qs_tile_style"
+            android:title="@string/qs_tile_style_title"
+            android:summary="%s"
+            android:entries="@array/qs_tile_style_entries"
+            android:entryValues="@array/qs_tile_style_values"
+            android:defaultValue="0" />
+
+        <org.derpfest.support.preferences.SystemSettingListPreference
             android:key="qs_tile_shape"
             android:title="@string/qs_tile_shape_title"
             android:entries="@array/qs_tile_shape_entries"

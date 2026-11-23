@@ -31,6 +31,7 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
     private var mTileIconShape: Preference? = null
     private var mClassicLayoutCategory: PreferenceCategory? = null
     private var mClassicLayoutSettings: Preference? = null
+    private var mTileStyle: Preference? = null
     private var mTileShape: Preference? = null
     private var mLayoutCategory: PreferenceCategory? = null
     private var mLayoutSettings: Preference? = null
@@ -42,6 +43,8 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
         addPreferencesFromResource(R.xml.qs)
 
         findPreference<Preference>(KEY_QS_PANEL_STYLE)?.setOnPreferenceChangeListener(this)
+        mTileStyle = findPreference(KEY_QS_TILE_STYLE)
+        mTileStyle?.setOnPreferenceChangeListener(this)
         mTileLabelHide = findPreference(KEY_TILE_LABEL_HIDE)
         mTileIconShape = findPreference(KEY_QS_TILE_ICON_SHAPE)
         mClassicLayoutCategory = findPreference(KEY_CLASSIC_LAYOUT_CATEGORY)
@@ -67,7 +70,11 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
             0,
             UserHandle.USER_CURRENT,
         )
-        updatePanelStyleDependentPrefs(style == 1, QsShadePanels.isDualShadeEnabled(requireContext()))
+        updatePanelStyleDependentPrefs(
+            style == 1,
+            QsShadePanels.isDualShadeEnabled(requireContext()),
+            readTileStyle(),
+        )
 
         mDataUsagePreference = findPreference("qs_show_data_usage")!!
         mDataUsageCycleTypePreference = findPreference("qs_data_usage_cycle_type")!!
@@ -101,7 +108,26 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
         when (preference.key) {
             KEY_QS_PANEL_STYLE -> {
                 val style = (newValue as? String)?.toIntOrNull() ?: 0
-                updatePanelStyleDependentPrefs(style == 1, QsShadePanels.isDualShadeEnabled(requireContext()))
+                updatePanelStyleDependentPrefs(
+                    style == 1,
+                    QsShadePanels.isDualShadeEnabled(requireContext()),
+                    readTileStyle(),
+                )
+                return true
+            }
+            KEY_QS_TILE_STYLE -> {
+                val tileStyle = (newValue as? String)?.toIntOrNull() ?: TILE_STYLE_STOCK
+                val circular = Settings.Secure.getIntForUser(
+                    requireContext().contentResolver,
+                    KEY_QS_PANEL_STYLE,
+                    0,
+                    UserHandle.USER_CURRENT,
+                ) == 1
+                updatePanelStyleDependentPrefs(
+                    circular,
+                    QsShadePanels.isDualShadeEnabled(requireContext()),
+                    tileStyle,
+                )
                 return true
             }
             "qs_data_usage_cycle_type" -> {
@@ -119,8 +145,20 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
             0,
             UserHandle.USER_CURRENT,
         )
-        updatePanelStyleDependentPrefs(style == 1, QsShadePanels.isDualShadeEnabled(requireContext()))
+        updatePanelStyleDependentPrefs(
+            style == 1,
+            QsShadePanels.isDualShadeEnabled(requireContext()),
+            readTileStyle(),
+        )
     }
+
+    private fun readTileStyle(): Int =
+        Settings.System.getIntForUser(
+            requireContext().contentResolver,
+            KEY_QS_TILE_STYLE,
+            TILE_STYLE_STOCK,
+            UserHandle.USER_CURRENT,
+        )
 
     /**
      * Circular (classic) panel: tile label hide, icon mask shape, and link to classic layout.
@@ -129,12 +167,19 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
      * card layout entry visible but disabled, and explain instead of offering controls that do
      * nothing.
      */
-    private fun updatePanelStyleDependentPrefs(styleIsCircular: Boolean, dualShade: Boolean) {
+    private fun updatePanelStyleDependentPrefs(
+        styleIsCircular: Boolean,
+        dualShade: Boolean,
+        tileStyle: Int = TILE_STYLE_STOCK,
+    ) {
+        val shapes = !styleIsCircular && tileStyle == TILE_STYLE_SHAPES
+        mTileStyle?.isVisible = !styleIsCircular
         mTileLabelHide?.isVisible = styleIsCircular
         mTileIconShape?.isVisible = styleIsCircular
-        mClassicLayoutCategory?.isVisible = styleIsCircular
-        mTileShape?.isVisible = !styleIsCircular
-        mLayoutCategory?.isVisible = !styleIsCircular
+        mClassicLayoutCategory?.isVisible = styleIsCircular || shapes
+        // Corner radius is the stock card look. The other looks bring their own shape.
+        mTileShape?.isVisible = !styleIsCircular && tileStyle == TILE_STYLE_STOCK
+        mLayoutCategory?.isVisible = !styleIsCircular && !shapes
         mLayoutSettings?.isEnabled = !dualShade
         mLayoutSettings?.summary =
             if (dualShade) {
@@ -142,7 +187,7 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
             } else {
                 getString(R.string.qs_layout_category_summary)
             }
-        mDualShadeBanner?.isVisible = !styleIsCircular && dualShade
+        mDualShadeBanner?.isVisible = !styleIsCircular && !shapes && dualShade
         mClassicLayoutSettings?.summary =
             if (dualShade) {
                 getString(R.string.qs_classic_layout_settings_summary_dual_shade)
@@ -182,6 +227,9 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
         const val TAG = "DerpFestCustomizations"
 
         private const val KEY_QS_PANEL_STYLE = "qs_panel_style"
+        private const val KEY_QS_TILE_STYLE = "qs_tile_style"
+        private const val TILE_STYLE_STOCK = 0
+        private const val TILE_STYLE_SHAPES = 6
         private const val KEY_TILE_LABEL_HIDE = "qs_tile_label_hide"
         private const val KEY_QS_TILE_ICON_SHAPE = "qs_tile_icon_shape"
         private const val KEY_QS_TILE_SHAPE = "qs_tile_shape"

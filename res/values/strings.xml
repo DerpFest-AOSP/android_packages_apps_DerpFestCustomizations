@@ -466,6 +466,16 @@
     <string name="qqs_classic_layout_rows_landscape_title">QQS rows (landscape)</string>
     <string name="qqs_classic_layout_rows_landscape_summary">Collapsed Quick Settings rows in landscape</string>
 
+    <!-- QS tile style (Settings.System qs_tile_style; SystemUI). Card panel only. -->
+    <string name="qs_tile_style_title">QS tile style</string>
+    <string name="qs_tile_style_stock">Default</string>
+    <string name="qs_tile_style_neon">Neon</string>
+    <string name="qs_tile_style_bento">Bento</string>
+    <string name="qs_tile_style_blueprint">Blueprint</string>
+    <string name="qs_tile_style_duo">Duo</string>
+    <string name="qs_tile_style_soft">Soft</string>
+    <string name="qs_tile_style_shapes">Shapes</string>
+
     <!-- QS Tiles Style -->
     <string name="qs_tile_shape_title">QS tiles shape</string>
     <string name="qs_tile_shape_dynamic">Dynamic</string>
