@@ -33,6 +33,8 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
     private var mClassicLayoutSettings: Preference? = null
     private var mTileStyle: Preference? = null
     private var mTileShape: Preference? = null
+    private var mSliderStyle: Preference? = null
+    private var mBrightnessSliderShape: Preference? = null
     private var mLayoutCategory: PreferenceCategory? = null
     private var mLayoutSettings: Preference? = null
     private var mClassicRandomAccent: Preference? = null
@@ -50,6 +52,9 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
         mClassicLayoutCategory = findPreference(KEY_CLASSIC_LAYOUT_CATEGORY)
         mClassicLayoutSettings = findPreference(KEY_CLASSIC_LAYOUT_SETTINGS)
         mTileShape = findPreference(KEY_QS_TILE_SHAPE)
+        mSliderStyle = findPreference(KEY_QS_SLIDER_STYLE)
+        mSliderStyle?.setOnPreferenceChangeListener(this)
+        mBrightnessSliderShape = findPreference(KEY_QS_BRIGHTNESS_SLIDER_SHAPE)
         mLayoutCategory = findPreference(KEY_LAYOUT_CATEGORY)
         mLayoutSettings = findPreference(KEY_LAYOUT_SETTINGS)
         mClassicRandomAccent = findPreference(KEY_QS_TILES_CLASSIC_RANDOM_ACCENT)
@@ -74,6 +79,7 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
             style == 1,
             QsShadePanels.isDualShadeEnabled(requireContext()),
             readTileStyle(),
+            readSliderStyle(),
         )
 
         mDataUsagePreference = findPreference("qs_show_data_usage")!!
@@ -112,6 +118,23 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
                     style == 1,
                     QsShadePanels.isDualShadeEnabled(requireContext()),
                     readTileStyle(),
+                    readSliderStyle(),
+                )
+                return true
+            }
+            KEY_QS_SLIDER_STYLE -> {
+                val sliderStyle = (newValue as? String)?.toIntOrNull() ?: SLIDER_STYLE_STOCK
+                val circular = Settings.Secure.getIntForUser(
+                    requireContext().contentResolver,
+                    KEY_QS_PANEL_STYLE,
+                    0,
+                    UserHandle.USER_CURRENT,
+                ) == 1
+                updatePanelStyleDependentPrefs(
+                    circular,
+                    QsShadePanels.isDualShadeEnabled(requireContext()),
+                    readTileStyle(),
+                    sliderStyle,
                 )
                 return true
             }
@@ -127,6 +150,7 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
                     circular,
                     QsShadePanels.isDualShadeEnabled(requireContext()),
                     tileStyle,
+                    readSliderStyle(),
                 )
                 return true
             }
@@ -149,8 +173,17 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
             style == 1,
             QsShadePanels.isDualShadeEnabled(requireContext()),
             readTileStyle(),
+            readSliderStyle(),
         )
     }
+
+    private fun readSliderStyle(): Int =
+        Settings.System.getIntForUser(
+            requireContext().contentResolver,
+            KEY_QS_SLIDER_STYLE,
+            SLIDER_STYLE_STOCK,
+            UserHandle.USER_CURRENT,
+        )
 
     private fun readTileStyle(): Int =
         Settings.System.getIntForUser(
@@ -171,6 +204,7 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
         styleIsCircular: Boolean,
         dualShade: Boolean,
         tileStyle: Int = TILE_STYLE_STOCK,
+        sliderStyle: Int = SLIDER_STYLE_STOCK,
     ) {
         val shapes = !styleIsCircular && tileStyle == TILE_STYLE_SHAPES
         mTileStyle?.isVisible = !styleIsCircular
@@ -179,6 +213,7 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
         mClassicLayoutCategory?.isVisible = styleIsCircular || shapes
         // Corner radius is the stock card look. The other looks bring their own shape.
         mTileShape?.isVisible = !styleIsCircular && tileStyle == TILE_STYLE_STOCK
+        mBrightnessSliderShape?.isVisible = sliderStyle == SLIDER_STYLE_STOCK
         mLayoutCategory?.isVisible = !styleIsCircular && !shapes
         mLayoutSettings?.isEnabled = !dualShade
         mLayoutSettings?.summary =
@@ -230,6 +265,9 @@ class QS : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
         private const val KEY_QS_TILE_STYLE = "qs_tile_style"
         private const val TILE_STYLE_STOCK = 0
         private const val TILE_STYLE_SHAPES = 6
+        private const val KEY_QS_SLIDER_STYLE = "qs_slider_style"
+        private const val SLIDER_STYLE_STOCK = 0
+        private const val KEY_QS_BRIGHTNESS_SLIDER_SHAPE = "qs_brightness_slider_shape"
         private const val KEY_TILE_LABEL_HIDE = "qs_tile_label_hide"
         private const val KEY_QS_TILE_ICON_SHAPE = "qs_tile_icon_shape"
         private const val KEY_QS_TILE_SHAPE = "qs_tile_shape"

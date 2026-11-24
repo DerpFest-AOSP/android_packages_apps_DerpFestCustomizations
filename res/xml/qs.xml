@@ -128,6 +128,14 @@
         android:title="@string/brightness_category_title" >
 
         <org.derpfest.support.preferences.SystemSettingListPreference
+            android:key="qs_slider_style"
+            android:title="@string/qs_slider_style_title"
+            android:summary="%s"
+            android:entries="@array/qs_slider_style_entries"
+            android:entryValues="@array/qs_slider_style_values"
+            android:defaultValue="0" />
+
+        <org.derpfest.support.preferences.SystemSettingListPreference
             android:key="qs_brightness_slider_shape"
             android:title="@string/qs_brightness_slider_shape_title"
             android:entries="@array/qs_brightness_slider_shape_entries"

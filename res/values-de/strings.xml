@@ -524,6 +524,9 @@
     <string name="pulse_haptics_while_visualizer">Nur wenn Pulse angezeigt wird</string>
     <string name="pulse_haptics_while_media">Solange Medienwiedergabe aktiv ist</string>
 
+    <!-- Brightness and volume slider look (Settings.System qs_slider_style). -->
+    <string name="qs_slider_style_title">QS-Regler-Stil</string>
+
     <!-- Brightness Slider Style -->
     <string name="qs_brightness_slider_shape_title">Form des Helligkeitsreglers</string>
     <string name="qs_brightness_use_new_tint_title">Akzentfarbe für Helligkeitsregler</string>
