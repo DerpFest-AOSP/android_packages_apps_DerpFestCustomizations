@@ -22,6 +22,13 @@
         android:title="@string/enable"
         android:defaultValue="false" />
 
+    <org.derpfest.support.preferences.SystemSettingSwitchPreference
+        android:key="pulse_navbar_enabled"
+        android:title="@string/pulse_navbar_enabled_title"
+        android:summary="@string/pulse_navbar_enabled_summary"
+        android:defaultValue="false"
+        android:dependency="lockscreen_pulse_enabled" />
+
     <org.derpfest.support.preferences.SecureSettingSwitchPreference
         android:key="ambient_pulse_enabled"
         android:title="@string/ambient_pulse_enabled_title"
