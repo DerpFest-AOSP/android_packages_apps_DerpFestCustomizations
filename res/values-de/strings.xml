@@ -481,6 +481,7 @@
 
     <!-- QS tile style (Settings.System qs_tile_style; SystemUI). Card panel only. -->
     <string name="qs_tile_style_title">QS-Kachel-Stil</string>
+    <string name="qs_tile_style_summary">Aussehen der Kacheln</string>
     <string name="qs_tile_style_stock">Standard</string>
     <string name="qs_tile_style_neon">Neon</string>
     <string name="qs_tile_style_bento">Bento</string>
@@ -530,6 +531,7 @@
 
     <!-- Brightness and volume slider look (Settings.System qs_slider_style). -->
     <string name="qs_slider_style_title">QS-Regler-Stil</string>
+    <string name="qs_slider_style_summary">Aussehen der Helligkeits- und Lautstärkeregler</string>
 
     <!-- Brightness Slider Style -->
     <string name="qs_brightness_slider_shape_title">Form des Helligkeitsreglers</string>

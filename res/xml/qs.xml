@@ -28,12 +28,10 @@
             android:summary="@string/qs_panel_style_summary"
             android:defaultValue="0" />
 
-        <org.derpfest.support.preferences.SystemSettingListPreference
+        <org.derpfest.customizations.preference.QsTileStylePreference
             android:key="qs_tile_style"
             android:title="@string/qs_tile_style_title"
-            android:summary="%s"
-            android:entries="@array/qs_tile_style_entries"
-            android:entryValues="@array/qs_tile_style_values"
+            android:summary="@string/qs_tile_style_summary"
             android:defaultValue="0" />
 
         <org.derpfest.support.preferences.SystemSettingListPreference
@@ -127,12 +125,10 @@
         android:key="brightness_category"
         android:title="@string/brightness_category_title" >
 
-        <org.derpfest.support.preferences.SystemSettingListPreference
+        <org.derpfest.customizations.preference.QsSliderStylePreference
             android:key="qs_slider_style"
             android:title="@string/qs_slider_style_title"
-            android:summary="%s"
-            android:entries="@array/qs_slider_style_entries"
-            android:entryValues="@array/qs_slider_style_values"
+            android:summary="@string/qs_slider_style_summary"
             android:defaultValue="0" />
 
         <org.derpfest.support.preferences.SystemSettingListPreference
