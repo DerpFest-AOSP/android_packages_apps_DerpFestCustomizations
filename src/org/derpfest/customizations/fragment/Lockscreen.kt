@@ -27,6 +27,7 @@ class Lockscreen : SettingsPreferenceFragment(), Preference.OnPreferenceChangeLi
     private val KEY_FP_SUCCESS = "fp_success_vibrate"
     private val KEY_FP_ERROR = "fp_error_vibrate"
     private val KEY_AUTH_RIPPLE = "auth_ripple_enabled"
+    private val KEY_SCREEN_OFF = "screen_off_animation"
     private val GENERAL_CATEGORY = "general_category"
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
@@ -63,6 +64,27 @@ class Lockscreen : SettingsPreferenceFragment(), Preference.OnPreferenceChangeLi
         findPreference<SwitchPreferenceCompat>(KEY_NOW_PLAYING_ON_DEMAND)?.apply {
             isChecked = isSettingEnabled(KEY_NOW_PLAYING_ON_DEMAND, secure = false)
             setOnPreferenceChangeListener(this@Lockscreen)
+        }
+        updateScreenOffSummary()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateScreenOffSummary()
+    }
+
+    private fun updateScreenOffSummary() {
+        val pref = findPreference<Preference>(KEY_SCREEN_OFF) ?: return
+        val value = Settings.System.getInt(
+            requireContext().contentResolver,
+            KEY_SCREEN_OFF,
+            0,
+        )
+        val values = resources.getStringArray(R.array.screen_off_animation_values)
+        val entries = resources.getStringArray(R.array.screen_off_animation_entries)
+        val index = values.indexOf(value.toString())
+        if (index in entries.indices) {
+            pref.summary = entries[index]
         }
     }
 

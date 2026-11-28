@@ -49,14 +49,10 @@
             android:summary="@string/fp_error_vibrate_summary"
             android:defaultValue="true" />
 
-        <org.derpfest.support.preferences.SystemSettingListPreference
+        <Preference
             android:key="screen_off_animation"
             android:title="@string/screen_off_animation_title"
-            android:dialogTitle="@string/screen_off_animation_title"
-            android:summary="%s"
-            android:entries="@array/screen_off_animation_entries"
-            android:entryValues="@array/screen_off_animation_values"
-            android:defaultValue="0" />
+            android:fragment="org.derpfest.customizations.fragment.ScreenOffAnimationSettings" />
 
         <org.derpfest.support.preferences.SystemSettingListPreference
             android:key="charging_animation_style"
