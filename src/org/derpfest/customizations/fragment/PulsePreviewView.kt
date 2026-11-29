@@ -136,7 +136,9 @@ class PulsePreviewView @JvmOverloads constructor(
             RENDERER_MATRIX -> drawMatrix(canvas, width, height, color)
             RENDERER_PARTICLE -> drawParticle(canvas, width, height, color)
             RENDERER_WAVEFORM -> drawWaveform(canvas, width, height, color)
-            RENDERER_DOTWAVE -> drawDotWave(canvas, width, height, color)
+            RENDERER_CENTER -> drawCenter(canvas, width, height, color)
+            RENDERER_STACKED -> drawStacked(canvas, width, height, color)
+            RENDERER_RING -> drawRing(canvas, width, height, color)
             else -> drawSolid(canvas, width, height, color)
         }
         if (isShown) postInvalidateDelayed(FRAME_MS)
@@ -479,21 +481,6 @@ class PulsePreviewView @JvmOverloads constructor(
         linePaint.strokeCap = Paint.Cap.BUTT
     }
 
-    private fun drawDotWave(canvas: Canvas, width: Int, height: Int, color: Int) {
-        val n = levels.size
-        if (n == 0) return
-        val gap = 2f * density
-        val barWidth = max(0f, width - (n - 1) * gap) / n
-        val radius = min(barWidth / 2f, height / 2f).coerceAtLeast(1f)
-        fillPaint.color = color
-        for (i in 0 until n) {
-            val left = i * (barWidth + gap)
-            val h = smooth(i, 0.2f, height.toFloat())
-            val cy = (height - h).coerceIn(radius, (height - radius).coerceAtLeast(radius))
-            canvas.drawCircle(left + barWidth / 2f, cy, radius, fillPaint)
-        }
-    }
-
     /**
      * Keeps a centered stroke inside the preview. The waveform fill spans the
      * full width; only a bare line is inset on the sides.
@@ -519,6 +506,81 @@ class PulsePreviewView @JvmOverloads constructor(
         }
     }
 
+    private fun drawCenter(canvas: Canvas, width: Int, height: Int, color: Int) {
+        val n = levels.size
+        if (n == 0) return
+        val gap = 2f * density
+        val barWidth = max(0f, width - (n - 1) * gap) / n
+        val center = height / 2f
+        fillPaint.color = color
+        for (i in 0 until n) {
+            val half = smooth(i, 0.2f, height.toFloat()) / 2f
+            val left = i * (barWidth + gap)
+            rect.set(left, center - half, left + barWidth, center + half)
+            if (rounded) {
+                val radius = min(barWidth / 2f, half)
+                canvas.drawRoundRect(rect, radius, radius, fillPaint)
+            } else {
+                canvas.drawRect(rect, fillPaint)
+            }
+        }
+    }
+
+    private fun drawStacked(canvas: Canvas, width: Int, height: Int, color: Int) {
+        val n = levels.size
+        if (n == 0 || height <= 0) return
+        val columnWidth = width.toFloat() / n
+        val pitch = max(columnWidth, 1f)
+        val rows = (height / pitch).toInt().coerceAtLeast(1)
+        val radius = (pitch * 0.34f).coerceAtLeast(1.5f)
+        val columnHsv = floatArrayOf(0f, 1f, 1f)
+        Color.colorToHSV(color, columnHsv)
+        val baseHue = columnHsv[0]
+        for (i in 0 until n) {
+            val lit = (smooth(i, 0.2f, height.toFloat()) / pitch).coerceAtMost(rows.toFloat())
+            val cx = (i + 0.5f) * columnWidth
+            columnHsv[0] = (baseHue + i * 120f / n) % 360f
+            for (row in 0 until rows) {
+                val strength = (lit - row).coerceIn(0f, 1f)
+                val alpha = if (strength > 0f) (70 + 185 * strength).toInt() else 36
+                columnHsv[2] = if (strength > 0f) 0.55f + 0.45f * strength else 0.35f
+                fillPaint.color = Color.HSVToColor(alpha, columnHsv)
+                val cy = height - (row + 0.5f) * pitch
+                val scale = if (strength > 0f) 0.65f + 0.55f * strength else 0.45f
+                canvas.drawCircle(cx, cy, radius * scale, fillPaint)
+            }
+        }
+    }
+
+    private fun drawRing(canvas: Canvas, width: Int, height: Int, color: Int) {
+        val n = levels.size
+        if (n == 0) return
+        val radius = min(width * 0.42f, height * 0.28f).coerceAtLeast(density * 8f)
+        val cx = width / 2f
+        val cy = (height - radius - density * 4f).coerceAtLeast(radius)
+        val maxLen = radius * 0.65f
+        linePaint.style = Paint.Style.STROKE
+        linePaint.pathEffect = null
+        linePaint.strokeCap = Paint.Cap.ROUND
+        linePaint.strokeWidth = max(2f, density * 2.5f)
+        linePaint.color = color
+        for (i in 0 until n) {
+            val len = (smooth(i, 0.2f, height.toFloat()) / height * maxLen).coerceIn(2f, maxLen)
+            val angle = -Math.PI / 2.0 + i * (Math.PI * 2.0) / n
+            val cosA = cos(angle).toFloat()
+            val sinA = sin(angle).toFloat()
+            val inner = radius * 0.55f
+            canvas.drawLine(
+                cx + cosA * inner,
+                cy + sinA * inner,
+                cx + cosA * (inner + len),
+                cy + sinA * (inner + len),
+                linePaint,
+            )
+        }
+        linePaint.strokeCap = Paint.Cap.BUTT
+    }
+
     private fun recycleBitmap() {
         bitmap?.recycle()
         bitmap = null
@@ -535,7 +597,9 @@ class PulsePreviewView @JvmOverloads constructor(
         private const val RENDERER_MATRIX = "matrix"
         private const val RENDERER_PARTICLE = "particle"
         private const val RENDERER_WAVEFORM = "waveform"
-        private const val RENDERER_DOTWAVE = "dotwave"
+        private const val RENDERER_CENTER = "center"
+        private const val RENDERER_STACKED = "stacked"
+        private const val RENDERER_RING = "ring"
         private const val COLOR_LAVALAMP = "lavalamp"
         private const val COLOR_ALBUM = "album"
         private const val COLOR_ACCENT = "accent"
@@ -557,7 +621,9 @@ class PulsePreviewView @JvmOverloads constructor(
             RENDERER_MATRIX,
             RENDERER_PARTICLE,
             RENDERER_WAVEFORM,
-            RENDERER_DOTWAVE,
+            RENDERER_CENTER,
+            RENDERER_STACKED,
+            RENDERER_RING,
         )
 
         private val OBSERVED_KEYS = arrayOf(

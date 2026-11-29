@@ -138,7 +138,9 @@
         <item>@string/pulse_renderer_matrix</item>
         <item>@string/pulse_renderer_particle</item>
         <item>@string/pulse_renderer_waveform</item>
-        <item>@string/pulse_renderer_dot_wave</item>
+        <item>@string/pulse_renderer_center</item>
+        <item>@string/pulse_renderer_stacked</item>
+        <item>@string/pulse_renderer_ring</item>
     </string-array>
 
     <string-array name="pulse_renderer_values" translatable="false">
@@ -151,7 +153,9 @@
         <item>matrix</item>
         <item>particle</item>
         <item>waveform</item>
-        <item>dotwave</item>
+        <item>center</item>
+        <item>stacked</item>
+        <item>ring</item>
     </string-array>
 
     <string-array name="pulse_haptics_mode_entries" translatable="false">

@@ -30,6 +30,7 @@ public class PulseSettings extends SettingsPreferenceFragment implements
     private static final String KEY_PULSE_HAPTICS = "pulse_haptics_enabled";
     private static final String COLOR_CUSTOM = "custom";
     private static final String RENDERER_SOLID = "solid";
+    private static final String RENDERER_CENTER = "center";
     private static final String RENDERER_RETRO = "retro";
     private static final String RENDERER_PARTICLE = "particle";
 
@@ -82,7 +83,7 @@ public class PulseSettings extends SettingsPreferenceFragment implements
     }
 
     /**
-     * Rounding is only visibly applied by SolidLine in SystemUI.
+     * Rounding is applied by solid lines and centered bars.
      * Retro VU uses hardcoded segment colors and ignores pulse_color.
      * Particle does not draw bars, so bar count has no visible effect.
      */
@@ -91,7 +92,8 @@ public class PulseSettings extends SettingsPreferenceFragment implements
             return;
         }
 
-        boolean supportsRounding = RENDERER_SOLID.equals(rendererValue);
+        boolean supportsRounding = RENDERER_SOLID.equals(rendererValue)
+                || RENDERER_CENTER.equals(rendererValue);
         boolean supportsColoring = !RENDERER_RETRO.equals(rendererValue);
         boolean supportsBarCount = !RENDERER_PARTICLE.equals(rendererValue);
         boolean customSelected = COLOR_CUSTOM.equals(colorValue);

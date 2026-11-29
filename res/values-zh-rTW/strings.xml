@@ -259,7 +259,6 @@
     <string name="pulse_renderer_matrix">矩陣</string>
     <string name="pulse_renderer_particle">粒子系統</string>
     <string name="pulse_renderer_waveform">波形</string>
-    <string name="pulse_renderer_dot_wave">點狀波形</string>
     <!-- Units -->
     <string name="unit_milliseconds">毫秒</string>
     <string name="unit_pixels">像素</string>
