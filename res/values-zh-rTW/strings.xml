@@ -234,7 +234,7 @@
     <string name="lockscreen_battery_info_summary">充電時在鎖定螢幕上顯示充電器電流、電壓和電池溫度</string>
     <string name="pulse_visualizer_category_title">Pulse 音樂視覺化</string>
     <string name="pulse_settings_title">Pulse 音樂視覺化</string>
-    <string name="pulse_settings_summary">在鎖定畫面與主動式螢幕上顯示音樂視覺化效果</string>
+    <string name="pulse_settings_summary">在鎖定畫面、主動式螢幕和導覽列顯示音樂視覺效果</string>
     <string name="ambient_pulse_enabled_title">主動式螢幕上的 Pulse</string>
     <string name="ambient_pulse_enabled_summary">在主動式螢幕上顯示音樂視覺化效果</string>
     <string name="pulse_rounded_bars_title">圓角條形</string>

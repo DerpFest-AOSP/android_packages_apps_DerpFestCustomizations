@@ -17,87 +17,92 @@
         app:allowDividerBelow="false"
         settings:searchable="false" />
 
-    <org.derpfest.support.preferences.SecureSettingMainSwitchPreference
-        android:key="lockscreen_pulse_enabled"
-        android:title="@string/enable"
-        android:defaultValue="false" />
+    <PreferenceCategory
+        android:key="pulse_show_category"
+        android:title="@string/pulse_show_category_title">
 
-    <org.derpfest.support.preferences.SystemSettingSwitchPreference
-        android:key="pulse_navbar_enabled"
-        android:title="@string/pulse_navbar_enabled_title"
-        android:summary="@string/pulse_navbar_enabled_summary"
-        android:defaultValue="false"
-        android:dependency="lockscreen_pulse_enabled" />
+        <org.derpfest.support.preferences.SecureSettingSwitchPreference
+            android:key="lockscreen_pulse_enabled"
+            android:title="@string/lockscreen_pulse_enabled_title"
+            android:summary="@string/lockscreen_pulse_enabled_summary"
+            android:defaultValue="false" />
 
-    <org.derpfest.support.preferences.SecureSettingSwitchPreference
-        android:key="ambient_pulse_enabled"
-        android:title="@string/ambient_pulse_enabled_title"
-        android:summary="@string/ambient_pulse_enabled_summary"
-        android:defaultValue="true"
-        android:dependency="lockscreen_pulse_enabled" />
+        <org.derpfest.support.preferences.SecureSettingSwitchPreference
+            android:key="ambient_pulse_enabled"
+            android:title="@string/ambient_pulse_enabled_title"
+            android:summary="@string/ambient_pulse_enabled_summary"
+            android:defaultValue="true"
+            android:dependency="lockscreen_pulse_enabled" />
 
-    <org.derpfest.support.preferences.SecureSettingListPreference
-        android:key="pulse_haptics_enabled"
-        android:title="@string/pulse_haptics_title"
-        android:summary="%s"
-        android:dialogTitle="@string/pulse_haptics_title"
-        android:entries="@array/pulse_haptics_mode_entries"
-        android:entryValues="@array/pulse_haptics_mode_values"
-        android:defaultValue="0"
-        android:dependency="lockscreen_pulse_enabled" />
+        <org.derpfest.support.preferences.SystemSettingSwitchPreference
+            android:key="pulse_navbar_enabled"
+            android:title="@string/pulse_navbar_enabled_title"
+            android:summary="@string/pulse_navbar_enabled_summary"
+            android:defaultValue="false" />
 
-    <org.derpfest.support.preferences.SecureSettingListPreference
-        android:key="pulse_renderer"
-        android:title="@string/pulse_renderer"
-        android:summary="%s"
-        android:dialogTitle="@string/pulse_renderer"
-        android:entries="@array/pulse_renderer_entries"
-        android:entryValues="@array/pulse_renderer_values"
-        android:defaultValue="solid"
-        android:dependency="lockscreen_pulse_enabled" />
+    </PreferenceCategory>
 
-    <org.derpfest.support.preferences.SecureSettingSwitchPreference
-        android:key="pulse_rounded_bars"
-        android:title="@string/pulse_rounded_bars_title"
-        android:summary="@string/pulse_rounded_bars_summary"
-        android:defaultValue="false"
-        android:dependency="lockscreen_pulse_enabled" />
+    <PreferenceCategory
+        android:key="pulse_appearance_category"
+        android:title="@string/pulse_appearance_category_title">
 
-    <org.derpfest.support.preferences.SecureSettingListPreference
-        android:key="pulse_color"
-        android:title="@string/pulse_color"
-        android:summary="%s"
-        android:dialogTitle="@string/pulse_color"
-        android:entries="@array/pulse_color_entries"
-        android:entryValues="@array/pulse_color_values"
-        android:defaultValue="lavalamp"
-        android:dependency="lockscreen_pulse_enabled" />
+        <org.derpfest.support.preferences.SecureSettingListPreference
+            android:key="pulse_haptics_enabled"
+            android:title="@string/pulse_haptics_title"
+            android:summary="%s"
+            android:dialogTitle="@string/pulse_haptics_title"
+            android:entries="@array/pulse_haptics_mode_entries"
+            android:entryValues="@array/pulse_haptics_mode_values"
+            android:defaultValue="0" />
 
-    <org.derpfest.customizations.widget.HsvColorPickerSecurePreference
-        android:key="pulse_custom_color"
-        android:title="@string/custom_color"
-        android:defaultValue="0xFFFFFFFF"
-        android:dependency="lockscreen_pulse_enabled" />
+        <org.derpfest.support.preferences.SecureSettingListPreference
+            android:key="pulse_renderer"
+            android:title="@string/pulse_renderer"
+            android:summary="%s"
+            android:dialogTitle="@string/pulse_renderer"
+            android:entries="@array/pulse_renderer_entries"
+            android:entryValues="@array/pulse_renderer_values"
+            android:defaultValue="solid" />
 
-    <org.derpfest.support.preferences.SecureSettingSeekBarPreference
-        android:key="pulse_bar_count"
-        android:title="@string/pulse_bar_count_title"
-        android:summary="@string/pulse_bar_count_summary"
-        android:defaultValue="32"
-        android:max="64"
-        settings:min="8"
-        settings:interval="4"
-        settings:units="@string/pulse_bar_count_units"
-        android:dependency="lockscreen_pulse_enabled" />
+        <org.derpfest.support.preferences.SecureSettingSwitchPreference
+            android:key="pulse_rounded_bars"
+            android:title="@string/pulse_rounded_bars_title"
+            android:summary="@string/pulse_rounded_bars_summary"
+            android:defaultValue="false" />
 
-    <org.derpfest.support.preferences.SecureSettingSeekBarPreference
-        android:key="pulse_height_multiplier"
-        android:title="@string/pulse_height_multiplier_title"
-        android:summary="@string/pulse_height_multiplier_summary"
-        android:defaultValue="100"
-        android:max="200"
-        settings:min="25"
-        settings:interval="5"
-        settings:units="%"
-        android:dependency="lockscreen_pulse_enabled" />
+        <org.derpfest.support.preferences.SecureSettingListPreference
+            android:key="pulse_color"
+            android:title="@string/pulse_color"
+            android:summary="%s"
+            android:dialogTitle="@string/pulse_color"
+            android:entries="@array/pulse_color_entries"
+            android:entryValues="@array/pulse_color_values"
+            android:defaultValue="lavalamp" />
+
+        <org.derpfest.customizations.widget.HsvColorPickerSecurePreference
+            android:key="pulse_custom_color"
+            android:title="@string/custom_color"
+            android:defaultValue="0xFFFFFFFF" />
+
+        <org.derpfest.support.preferences.SecureSettingSeekBarPreference
+            android:key="pulse_bar_count"
+            android:title="@string/pulse_bar_count_title"
+            android:summary="@string/pulse_bar_count_summary"
+            android:defaultValue="32"
+            android:max="64"
+            settings:min="8"
+            settings:interval="4"
+            settings:units="@string/pulse_bar_count_units" />
+
+        <org.derpfest.support.preferences.SecureSettingSeekBarPreference
+            android:key="pulse_height_multiplier"
+            android:title="@string/pulse_height_multiplier_title"
+            android:summary="@string/pulse_height_multiplier_summary"
+            android:defaultValue="100"
+            android:max="200"
+            settings:min="25"
+            settings:interval="5"
+            settings:units="%" />
+
+    </PreferenceCategory>
 </PreferenceScreen>

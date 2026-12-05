@@ -167,6 +167,7 @@
     <string name="charging_animation_style_ripple">Ondulación</string>
     <string name="charging_animation_style_flash">Rayo</string>
     <string name="pulse_settings_title">Visualizador Musical</string>
+    <string name="pulse_settings_summary">Barras de música en la pantalla de bloqueo, la pantalla ambiente y la barra de navegación</string>
     <string name="ambient_pulse_enabled_title">Pulse en pantalla ambiente</string>
     <string name="ambient_pulse_enabled_summary">Mostrar Visualizador en Pantalla Ambiente</string>
     <string name="pulse_rounded_bars_title">Barras Redondeadas</string>
