@@ -108,6 +108,12 @@ class DynamicIslandSettings : SettingsPreferenceFragment() {
                 0,
                 UserHandle.USER_CURRENT,
             )
+            Settings.System.putIntForUser(
+                resolver,
+                Settings.System.STATUS_BAR_DYNAMIC_ISLAND_STATUS_GLOW,
+                1,
+                UserHandle.USER_CURRENT,
+            )
         }
 
         @JvmField

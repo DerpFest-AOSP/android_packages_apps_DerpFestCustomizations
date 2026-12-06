@@ -815,6 +815,8 @@
     <string name="dynamic_island_ongoing_activities_summary">Show background tasks like downloads, backups, or unzipping in the island</string>
     <string name="dynamic_island_calls_title">Ongoing calls</string>
     <string name="dynamic_island_calls_summary">Show your ongoing call status with duration and quick controls</string>
+    <string name="dynamic_island_status_glow_title">Status glow</string>
+    <string name="dynamic_island_status_glow_summary">Run a light around the island when it appears or the track changes</string>
 
     <!-- Advanced CPU / GPU spoofing -->
     <string name="hardware_spoof_category_title">Hardware Spoofing</string>
