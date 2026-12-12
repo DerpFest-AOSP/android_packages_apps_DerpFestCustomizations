@@ -340,6 +340,15 @@
     <string name="screen_off_animation_desaturate">Entsättigen</string>
     <string name="screen_off_animation_shutter">Verschluss</string>
     <string name="screen_off_animation_blackhole">Schwarzes Loch</string>
+    <string name="screen_off_animation_burn">Verbrennen</string>
+    <string name="screen_off_animation_particle">Partikel</string>
+    <string name="screen_off_animation_shatter">Zersplittern</string>
+    <string name="screen_off_animation_neon">Neon</string>
+    <string name="screen_off_animation_halftone">Halbton</string>
+    <string name="screen_off_animation_flash">Blitz</string>
+    <string name="screen_off_animation_thermal">Wärmebild</string>
+    <string name="screen_off_animation_peel">Abziehen</string>
+    <string name="screen_off_animation_ripple">Welle</string>
 
     <!-- Charging animation -->
     <string name="charging_animation_title">Ladeanimation</string>
